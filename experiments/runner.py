@@ -1544,17 +1544,6 @@ def run_experiment_run(config, fault_type, mode, topology="linear", replicate=1,
                  topology, fault_type, config, mode, replicate,
                  fault_injected_at, fault_cleared_at, transitions, machine_id=machine_id)
     return True
-    grid = os.environ.get("OCCUPANCY_GRID")
-    base = {"failureRateThreshold": 50, "waitDurationInOpenState": 15}
-    if grid == "gap":       # Change 1: rho 0.6-0.9
-        return [{**base, "slidingWindowType": "TIME_BASED", "slidingWindowSize": 10,
-                 "minimumNumberOfCalls": n, "targetRps": 20} for n in (330, 285, 250, 220)]
-    if grid == "crash":     # Change 2: error fault
-        return [
-            {**base, "slidingWindowType": "TIME_BASED", "slidingWindowSize": 10, "minimumNumberOfCalls": 50,  "targetRps": 10},
-            {**base, "slidingWindowType": "TIME_BASED", "slidingWindowSize": 10, "minimumNumberOfCalls": 200, "targetRps": 10},
-            {**base, "slidingWindowType": "COUNT_BASED", "slidingWindowSize": 5, "minimumNumberOfCalls": 200, "targetRps": 10},
-        ]
 def generate_occupancy_combinations():
     """Occupancy-ratio study (D7 -- lambda is a variable the theory is about, not a
     single fixed value). Isolated from the main matrix: LINEAR + LATENCY only (set by
@@ -1567,6 +1556,17 @@ def generate_occupancy_combinations():
     fills/trips regardless of arrival rate (its window is calls, not wall-clock time),
     so it's swept narrower here purely as a negative control on H2's inertness claim,
     not as a symmetric arm."""
+    grid = os.environ.get("OCCUPANCY_GRID")
+    base = {"failureRateThreshold": 50, "waitDurationInOpenState": 15}
+    if grid == "gap":       # Change 1: rho 0.6-0.9
+        return [{**base, "slidingWindowType": "TIME_BASED", "slidingWindowSize": 10,
+                 "minimumNumberOfCalls": n, "targetRps": 20} for n in (330, 285, 250, 220)]
+    if grid == "crash":     # Change 2: error fault
+        return [
+            {**base, "slidingWindowType": "TIME_BASED", "slidingWindowSize": 10, "minimumNumberOfCalls": 50,  "targetRps": 10},
+            {**base, "slidingWindowType": "TIME_BASED", "slidingWindowSize": 10, "minimumNumberOfCalls": 200, "targetRps": 10},
+            {**base, "slidingWindowType": "COUNT_BASED", "slidingWindowSize": 5, "minimumNumberOfCalls": 200, "targetRps": 10},
+        ]
     combos = []
     fixed_threshold = 50
     fixed_wait = 15

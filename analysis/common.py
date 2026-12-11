@@ -154,6 +154,14 @@ DATASETS = {
                 "merged into 'current', has its own experiment_id namespace "
                 "(*-M<minimum_calls>-L<lambda> suffix). excluded_reason column is present but "
                 "empty for every row (0/162 exclusions).",
+    },    
+    "change1_occupancy_gap": {
+        "path": DATA_DIR / "occupancy_gap.csv",
+        "n_expected": 12,
+        "blast_scale": 1.0,
+        "blast_denominator": 4,
+        "leg_node_set": "4",
+        "note": "Camera-ready Change 1: rho 0.6-0.9 gap fill, 12 TIME_BASED runs, LINEAR"
     },
     "current": {
         "path": DATA_DIR / "master_dataset.csv",

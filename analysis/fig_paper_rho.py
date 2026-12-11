@@ -8,7 +8,7 @@ Usage:  python analysis/fig_paper_rho.py
 Output: figures/fig2_rho_boundary.{pdf,png}
 """
 import numpy as np
-
+import pandas as pd
 from common import FIG_DIR, load
 
 STYLE = {
@@ -27,7 +27,8 @@ def main():
     plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 8,
                          "ytick.labelsize": 8, "legend.fontsize": 8,
                          "pdf.fonttype": 42, "ps.fonttype": 42, "font.family": "serif", "mathtext.fontset": "stix"})
-    df = load("d7_occupancy_ratio")
+    df = pd.concat([load("d7_occupancy_ratio"), load("change1_occupancy_gap")],
+                   ignore_index=True)
     rng = np.random.default_rng(SEED)
 
     fig, ax = plt.subplots(figsize=(3.5, 2.3))
